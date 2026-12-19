@@ -1,0 +1,41 @@
+name: Publish to npm
+
+# Publishes the package when a version tag (e.g. v0.21.1) is pushed.
+# Uses npm trusted publishing (OIDC), no npm token needed.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write  # required for npm trusted publishing
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      # trusted publishing needs npm >= 11.5.1
+      - run: npm install -g npm@latest
+
+      - name: Check that the tag matches the package version
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+
+      - run: npm ci --legacy-peer-deps
+      - run: npx eslint .
+      - run: npm test
+      - run: npm publish --access public

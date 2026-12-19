@@ -1,21 +1,21 @@
 <a href="https://github.com/0xSkipper81/homebridge2.0-shelly"><img src="homebridge-shelly.png" height="120"></a>
 
-# homebridge2.0-shelly
-[![npm-version](https://badgen.net/npm/v/homebridge-2-0-shelly)](https://www.npmjs.com/package/homebridge-2-0-shelly)
-[![npm-total-downloads](https://badgen.net/npm/dt/homebridge-2-0-shelly)](https://www.npmjs.com/package/homebridge-2-0-shelly)
+# @bernardteske/homebridge-shelly
+[![npm-version](https://badgen.net/npm/v/@bernardteske/homebridge-shelly)](https://www.npmjs.com/package/@bernardteske/homebridge-shelly)
 
-Homebridge 2.0 compatibility fork of
-[homebridge-shelly](https://github.com/alexryd/homebridge-shelly), a
-[Homebridge](https://homebridge.io) plugin for [Shelly](https://shelly.cloud)
-that enables HomeKit support for first generation Shelly devices.
+A [Homebridge](https://homebridge.io) plugin for first generation
+[Shelly](https://shelly.cloud) devices, with **color temperature support**:
+Shelly Bulb, Color Bulb and RGBW2 show white with their white LEDs instead of
+mixing it from RGB (see [Color temperature](#color-temperature-shelly-bulb-color-bulb-and-rgbw2)).
 
-The npm package name is `homebridge-2-0-shelly`. The repository/display name is
-`homebridge2.0-shelly`.
+This is a fork of [homebridge2.0-shelly](https://github.com/0xSkipper81/homebridge2.0-shelly)
+(Homebridge 2.0 compatibility), which is a fork of
+[homebridge-shelly](https://github.com/alexryd/homebridge-shelly) by
+Alexander Rydén. All credit for the plugin goes to them.
 
-This fork keeps the Homebridge platform alias as `Shelly`, so existing
-`config.json` entries can continue to work when switching from the original
-plugin. The internal Homebridge plugin identifier is `homebridge-2-0-shelly`,
-matching the npm package name expected by Homebridge.
+The platform alias is still `Shelly`, so existing `config.json` entries keep
+working when switching from either of these plugins. The Homebridge plugin
+identifier is the npm package name, `@bernardteske/homebridge-shelly`.
 
 For the next generation, see [homebridge-shelly-ng](https://github.com/alexryd/homebridge-shelly-ng).
 
@@ -78,9 +78,15 @@ homebridge.
    [the instructions](https://github.com/homebridge/homebridge/wiki).
 2. Install this plugin using Homebridge UI, or by running:
    ```sh
-   npm install -g homebridge-2-0-shelly
+   npm install -g @bernardteske/homebridge-shelly
    ```
 3. Add the configuration to your homebridge config.json.
+
+When switching from `homebridge-shelly` or `homebridge-2-0-shelly`, uninstall
+the old plugin first. Homebridge stores cached accessories per plugin name; to
+keep your HomeKit rooms and scenes, stop Homebridge and replace the old plugin
+name with `@bernardteske/homebridge-shelly` in the `"plugin"` fields of
+`accessories/cachedAccessories` before starting it again.
 
 ## Configuration
 In most cases, simply adding this plugin to the homebridge config.json will be

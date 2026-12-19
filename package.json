@@ -1,13 +1,12 @@
 {
-  "name": "homebridge-2-0-shelly",
-  "displayName": "homebridge2.0-shelly",
-  "version": "0.20.1-bt.2",
-  "description": "Homebridge 2.0 compatibility fork of homebridge-shelly",
+  "name": "@bernardteske/homebridge-shelly",
+  "displayName": "Shelly Gen1 (color temperature)",
+  "version": "0.21.0",
+  "description": "Homebridge plugin for first generation Shelly devices, with color temperature using the white LEDs of Shelly Bulb, Color Bulb and RGBW2. Fork of homebridge2.0-shelly / homebridge-shelly.",
   "main": "index.js",
   "scripts": {
     "test": "mocha --exit 'test/**/test-*.js'",
-    "eslint": "eslint .",
-    "postversion": "git push && git push --tags"
+    "eslint": "eslint ."
   },
   "pre-commit": [
     "eslint",
@@ -18,10 +17,13 @@
     "homebridge-plugin",
     "shelly",
     "homebridge-2",
-    "homebridge-2-0"
+    "homebridge-2-0",
+    "color-temperature",
+    "rgbw2",
+    "shelly-bulb"
   ],
   "engines": {
-    "node": "^22.12.0 || ^24.0.0",
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
     "homebridge": "^1.6.0 || ^2.0.0"
   },
   "author": "Alexander Rydén",
@@ -29,16 +31,20 @@
     {
       "name": "0xSkipper81",
       "url": "https://github.com/0xSkipper81"
+    },
+    {
+      "name": "Bernard Teske",
+      "url": "https://github.com/BernardTeske"
     }
   ],
   "license": "MIT",
-  "homepage": "https://github.com/0xSkipper81/homebridge2.0-shelly#readme",
+  "homepage": "https://github.com/BernardTeske/homebridge2.0-shelly#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0xSkipper81/homebridge2.0-shelly.git"
+    "url": "git+https://github.com/BernardTeske/homebridge2.0-shelly.git"
   },
   "bugs": {
-    "url": "https://github.com/0xSkipper81/homebridge2.0-shelly/issues"
+    "url": "https://github.com/BernardTeske/homebridge2.0-shelly/issues"
   },
   "files": [
     "abilities",
@@ -75,5 +81,8 @@
     "pre-commit": "^1.2.2",
     "should": "^13.2.3",
     "sinon": "^13.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

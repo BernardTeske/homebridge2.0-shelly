@@ -1,9 +1,10 @@
+const { name: PLUGIN_NAME } = require('./package.json')
 
 module.exports = homebridge => {
   const ShellyPlatform = require('./platform')(homebridge)
 
   homebridge.registerPlatform(
-    'homebridge-2-0-shelly',
+    PLUGIN_NAME,
     'Shelly',
     ShellyPlatform,
     true
