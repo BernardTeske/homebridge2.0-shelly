@@ -35,7 +35,21 @@ jobs:
             exit 1
           fi
 
-      - run: npm ci --legacy-peer-deps
-      - run: npx eslint .
-      - run: npm test
-      - run: npm publish --access public
+      - name: Skip if this version is already on npm
+        id: check
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already published, skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.check.outputs.skip != 'true'
+        run: npm ci --legacy-peer-deps
+      - if: steps.check.outputs.skip != 'true'
+        run: npx eslint .
+      - if: steps.check.outputs.skip != 'true'
+        run: npm test
+      - if: steps.check.outputs.skip != 'true'
+        run: npm publish --access public
